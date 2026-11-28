@@ -20,4 +20,10 @@ Use these sections as prompts, not a demand for irrelevant prose. Mark inapplica
 - Is complexity justified by current needs rather than hypothetical scale?
 - Are uncertainty and repository evidence distinguished?
 
-If a central question cannot be answered from available evidence, identify a bounded investigation with a concrete output. Do not make downstream Stories Ready until that output has been incorporated.
+## Shared decisions
+
+Use the existing design as the source of shared decisions. For each consequential decision, record a stable ID, the requirements and producers or consumers it binds, the observable rule, what divergence it prevents, and the reason or evidence for it. Link to the canonical schema, API or fixture where it exists. Keep implementation details in code and Story plans. Record material unresolved decisions with the affected Stories and the condition for resolving them.
+
+For an independently shipped or cross-repository boundary, identify the producer, affected consumers, authoritative contract location and revision, compatible versions, and the integration check. Specify rollout order or rollback expectations if versions can overlap. When code and a governing contract diverge, surface the mismatch at its source and route it through change control.
+
+When independent implementations could diverge, ask whether two reasonable teams following the written contract could still disagree about a material outcome, such as an error, retry, state transition, or persisted value. Tighten the shared rule and give each dependent Story a check for the disagreement.

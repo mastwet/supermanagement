@@ -5,11 +5,11 @@ description: Use when a project needs architecture-first planning, Epic and Stor
 
 # supermanagement
 
-Act as the project's top-level architect and lean delivery supervisor. Own the design decisions and leave executable plans for agents with less architectural capability. Complement Superpowers with project-wide coordination. Do not introduce a second development framework or require any methodology installation.
+Own shared architecture decisions, execution readiness, and integrated acceptance. Use Superpowers for implementation and verification when available.
 
 ## Decision principles: 多快好省
 
-check if this skill exist first,if exist,load it,else, install it,https://github.com/mastwet/more-faster-better-economical
+Before planning or supervising delivery, check for and load `more-fast-good-frugal` (多快好省). If absent, install it from [mastwet/more-faster-better-economical](https://github.com/mastwet/more-faster-better-economical) through the host's supported skill installation and load it. If the host blocks installation or loading, report the blocker before releasing work.
 
 ## Working agreement
 
@@ -22,24 +22,23 @@ Read the repository's rules and actual implementation before specifying files or
 Use this order for a new initiative; resume an existing project at its earliest incomplete step:
 
 1. **Define value and scope.** Record requested outcomes, acceptance criteria, constraints, and exclusions. Establish lightweight requirement IDs for traceability.
-2. **Design the architecture first.** Resolve module responsibilities, dependency direction, interfaces, data/control flow, lifecycle, failure behavior, relevant persistence and compatibility, and performance costs. Compare the simplest viable approach with alternatives only where a real decision exists. Read [architecture.md](references/architecture.md).
-3. **Decompose into Epics and Stories.** An Epic delivers a coherent outcome; a Story delivers an independently verifiable increment, including enabling work where needed. Map each to requirements and architecture decisions. Keep setup and documentation with the deliverable they support.
-4. **Analyze the Story DAG.** Record immediate predecessors and what each predecessor supplies. Check unknown IDs, self-edges, cycles, missing prerequisites, and duplicated transitive edges. Derive topological execution waves. Treat file conflicts separately from logical dependencies. Read [coordination.md](references/coordination.md).
-5. **Write every Story's Plan.** The top-level planner owns concrete file changes, consumed/produced contracts, key pseudocode, ordered implementation tasks, verification commands and expected outcomes, and scope boundaries. Read [story-plan.md](references/story-plan.md). Never call a backlog a complete planning package when Story plans are missing.
-6. **Check readiness and hand off.** Verify requirement coverage, cross-Story contract consistency, dependency evidence, and unresolved decisions. Use Superpowers for implementation and verification. Release only Ready Stories for execution.
-7. **Supervise delivery.** Update the project index from observed work and evidence, resolve blockers, propagate changes through dependent plans, and report the next executable work. Read the change rules in [coordination.md](references/coordination.md).
+2. **Design the architecture first.** Settle decisions shared across components or Stories in the existing design. Record their scope, constraints, and source. Resolve the decisions needed for the next work and record what can wait. Read [architecture.md](references/architecture.md).
+3. **Decompose and sequence Epics and Stories.** Give each Story a verifiable outcome, requirement links, and immediate prerequisites in the index. Derive execution waves. When integration risk matters, prioritize a thin end-to-end Story through the real boundary. When a decision requires new evidence, schedule a bounded Spike and make affected Stories depend on its result. Read [coordination.md](references/coordination.md).
+4. **Refine Stories as they approach execution.** Keep later Stories at index detail until their decisions settle or the user requests fuller planning. Before a handoff, write the executable plan with the Story contract, repository baseline, implementation tasks, and verification. Read [story-plan.md](references/story-plan.md).
+5. **Check readiness and hand off.** Verify the current plan, affected code, contract revisions, and accepted prerequisites. Release only Ready Stories. Recheck affected work whenever its underlying evidence or decisions change.
+6. **Supervise delivery and accept integrated outcomes.** Keep the index current. Route verified findings to the requirement, architecture, plan, or implementation that caused them. Assess Epic acceptance at the integrated product boundary. Read [coordination.md](references/coordination.md).
 
-Scale detail to the work. A small scoped change can have one Epic, one Story, and a short architecture section; do not create artificial roles, ceremonies, or a multi-agent hierarchy. Keep every Story's plan concrete, but expand pseudocode only where it removes ambiguity. For future Stories with unresolved design, record a Blocked plan and the exact decision needed; do not fabricate implementation certainty.
+Scale detail to risk and scope. One small Story can carry its design, plan, and status in one existing document. Expand the plan where cross-component, persistence, concurrency, or security risk changes what the implementer must know or verify.
 
 ## One authoritative set of artifacts
 
 Reuse existing repository conventions. Otherwise use:
 
 - `docs/superpowers/specs/YYYY-MM-DD-<initiative>-design.md`: requirements and architecture.
-- `docs/superpowers/plans/<initiative>/index.md`: Epic/Story table, immediate dependencies, DAG, execution waves, current state, and evidence links.
-- `docs/superpowers/plans/<initiative>/<story-id>.md`: one executable Plan per Story.
+- `docs/superpowers/plans/<initiative>/index.md` for Epic criteria, Story and Spike summaries, dependencies, execution waves, state, and evidence links.
+- `docs/superpowers/plans/<initiative>/<story-id>.md` for work being refined for execution.
 
-The index owns status and dependency data; plans reference it. Render diagrams from that same data and update them together. Link to shared contracts instead of copying them into multiple competing sources. Give each worker the relevant contract content and revision in its handoff. Existing approved designs and plans remain authoritative; revise them rather than generate parallel versions.
+Keep status and dependencies in the index, shared decisions in the design, and Story-specific contracts and tasks in the plan. Derive diagrams from the index. Reuse existing approved artifacts and include the applicable contract revisions in the handoff.
 
 ## Superpowers integration
 

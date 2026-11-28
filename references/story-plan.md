@@ -10,9 +10,9 @@ Use the current Superpowers writing-plans format when available. Add the followi
 - Goal, architecture summary, technology context, and relevant global constraints.
 - In scope, out of scope, and actions requiring escalation.
 
-## Prerequisites and contracts
+## Story contract
 
-Name the exact predecessor outputs consumed: symbols, schema, fixture, decision, or verified behavior. List consumed and produced API signatures/types, errors, ownership and lifecycle rules where relevant. Use authoritative references plus enough excerpts for the worker to operate without hidden chat context. State readiness checks; an interface draft is not proof its runtime producer is available.
+Record the agreed behavior and scope, criteria with observable outcomes, and required inputs and outputs. Name the exact predecessor outputs and link the applicable shared contract revisions. Include relevant signatures, errors, ownership and lifecycle rules only where the implementer needs them. Changes to agreed behavior or acceptance follow the authorization and change rules before implementation proceeds.
 
 ## Implementation tasks
 
@@ -31,6 +31,6 @@ Do not require a full implementation dump just to inflate plan detail. Ordinary 
 
 Map acceptance criteria to evidence. Give the execution agent the Plan, relevant design/contracts, predecessor evidence, permitted files, constraints, and stop conditions. Require it to report deviations and unresolved blockers.
 
-For Ready plans, resolve implementation-blocking placeholders such as “decide later” or “add appropriate validation.” If blocked, state the exact missing fact, who or what can resolve it, and which tasks cannot start. Every Story still receives a plan file; a blocked plan does not satisfy execution readiness.
+Resolve implementation-blocking placeholders before handoff. If blocked, record the missing fact, how to obtain it, and the affected work in the index. A material unknown can become a Spike with a question, timebox, method, decision criteria and evidence to return. Accept a Spike once its result, limitations, and effect on waiting Stories are recorded in the governing design or decision. An inconclusive Spike leaves any dependent decision open.
 
-The planner checks signature consistency, requirement coverage, dependency completeness, practical verification steps, and file conflicts before handoff. After upstream contracts change, revisit affected plans before execution resumes.
+Keep implementation tasks and the evidence record apart from the Story contract in the same plan. Capture consequential deviations, checks run and their results, and links to relevant revisions. Keep current state in the index. At handoff, verify contract consistency, qualifying predecessor evidence, runnable verification, and file ownership. Recheck affected plans after material upstream changes.
