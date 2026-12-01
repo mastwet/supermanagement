@@ -9,7 +9,7 @@ Own shared architecture decisions, execution readiness, and integrated acceptanc
 
 ## Decision principles: 多快好省
 
-Before planning or supervising delivery, check for and load `more-fast-good-frugal` (多快好省). If absent, install it from [mastwet/more-faster-better-economical](https://github.com/mastwet/more-faster-better-economical) through the host's supported skill installation and load it. If the host blocks installation or loading, report the blocker before releasing work.
+Before planning or supervising delivery, check for and load `more-fast-good-frugal` (多快好省). If absent, install it from [mastwet/more-fast-good-frugal](https://github.com/mastwet/more-fast-good-frugal) through the host's supported skill installation and load it. If the host blocks installation or loading, report the blocker before releasing work.
 
 ## Working agreement
 
